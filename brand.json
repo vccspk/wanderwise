@@ -1,0 +1,32 @@
+{
+  "name": "Wanderwise",
+  "tagline": "The Editorial Hotel Index",
+  "url": "wanderwise.co",
+  "palette": {
+    "ink": "#1A1A1A",
+    "paper": "#F7F4EF",
+    "accent": "#D35400",
+    "accent-muted": "#E8966A",
+    "rule": "#D8D2C8",
+    "muted": "#888077",
+    "white": "#FFFFFF"
+  },
+  "typography": {
+    "display": "Georgia, 'Times New Roman', serif",
+    "body": "'Inter', 'Helvetica Neue', Arial, sans-serif",
+    "mono": "'JetBrains Mono', 'Courier New', monospace"
+  },
+  "logo": {
+    "mark": "logo-mark.svg",
+    "horizontal": "logo.svg",
+    "favicon": "favicon.svg",
+    "og_image": "og-image.svg"
+  },
+  "do_not": [
+    "drop-shadows",
+    "heavy-gradients",
+    "skeuomorphic-bevels",
+    "rounded-corners on the W mark",
+    "sans-serif wordmark"
+  ]
+}

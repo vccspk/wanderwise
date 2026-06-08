@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found — Wanderwise</title>
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/icon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/icon-dark.svg" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/favicon/manifest.webmanifest">
+  <meta name="theme-color" content="#D35400">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="nav" id="main-nav">
+    <a href="index.html" class="nav-logo">
+      <img src="logo-mark.svg" alt="" class="nav-logo-mark">
+      <span class="nav-logo-text">Wanderwise</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="howwepick.html">How We Pick</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-dest-mobile"><a href="tokyo.html">Tokyo</a></li>
+      <li class="nav-dest-mobile"><a href="paris.html">Paris</a></li>
+      <li class="nav-dest-mobile"><a href="bali.html">Bali</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="not-found">
+    <span class="not-found-num">404</span>
+    <h1 class="not-found-title" data-i18n-html>You've gone somewhere<br><em>we haven't been yet.</em></h1>
+    <p class="not-found-sub">That page doesn't exist. But these destinations do.</p>
+    <div class="not-found-links">
+      <a href="index.html" class="btn-primary">Back to Home</a>
+      <div class="not-found-dests">
+        <a href="tokyo.html">Tokyo</a>
+        <span>·</span>
+        <a href="paris.html">Paris</a>
+        <span>·</span>
+        <a href="bali.html">Bali</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

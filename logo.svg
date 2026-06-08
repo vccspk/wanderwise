@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 80" fill="none">
+
+  <!-- W mark: ink square with precise geometric W -->
+  <rect width="80" height="80" fill="#1A1A1A"/>
+
+  <!-- Hairline rule top & bottom of W box (decorative) -->
+  <line x1="14" y1="16" x2="66" y2="16" stroke="#D35400" stroke-width="1.5"/>
+  <line x1="14" y1="64" x2="66" y2="64" stroke="#D35400" stroke-width="1.5"/>
+
+  <!-- Geometric W: five strokes, square linecaps, mathematically even -->
+  <polyline
+    points="16,22 28,58 40,34 52,58 64,22"
+    stroke="#FFFFFF"
+    stroke-width="3.5"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+    fill="none"
+  />
+
+  <!-- Wordmark: Georgia serif -->
+  <text
+    x="100" y="37"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="27"
+    font-weight="700"
+    fill="#1A1A1A"
+    letter-spacing="-0.8"
+  >Wanderwise</text>
+
+  <!-- Thin rule between wordmark and tagline -->
+  <rect x="100" y="44" width="228" height="0.75" fill="#D8D2C8"/>
+
+  <!-- Tagline: tightly tracked small caps -->
+  <text
+    x="100" y="57"
+    font-family="'Inter', 'Helvetica Neue', Arial, sans-serif"
+    font-size="7"
+    font-weight="600"
+    fill="#888077"
+    letter-spacing="3"
+  >THE EDITORIAL HOTEL INDEX</text>
+
+</svg>

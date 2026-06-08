@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Editor-verified hotels in Tokyo, Paris, and Bali — plus live flight search to get there.">
+  <title>Wanderwise — Flights & the World's Best Hotels</title>
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/icon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/icon-dark.svg" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/favicon/manifest.webmanifest">
+  <meta name="theme-color" content="#D35400">
+  <meta property="og:title" content="Wanderwise — Flights & the World's Best Hotels">
+  <meta property="og:description" content="Editor-verified hotels in Tokyo, Paris, and Bali, plus real-time flight search. The whole trip, sorted.">
+  <meta property="og:image" content="https://wanderwise.co/og-image.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wanderwise.co/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Travelpayouts White Label (project wl_id 18311) — powers the live flight+hotel search -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1">
+    (function () {
+      var script = document.createElement("script");
+      script.async = 1;
+      script.type = "module";
+      script.src = "https://tpwgts.com/wl_web/main.js?wl_id=18311";
+      document.head.appendChild(script);
+    })();
+  </script>
+</head>
+<body>
+
+  <nav class="nav" id="main-nav">
+    <a href="index.html" class="nav-logo">
+      <img src="logo-mark.svg" alt="" class="nav-logo-mark">
+      <span class="nav-logo-text">Wanderwise</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="howwepick.html">How We Pick</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-dest-mobile"><a href="tokyo.html">Tokyo</a></li>
+      <li class="nav-dest-mobile"><a href="paris.html">Paris</a></li>
+      <li class="nav-dest-mobile"><a href="bali.html">Bali</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main>
+
+    <div class="home-split">
+
+    <section class="hero-visual" aria-label="A Wanderwise stay">
+      <img
+        class="hero-photo"
+        src="https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?auto=format&fit=crop&w=1400&q=80"
+        alt="Infinity pool overlooking the valley at golden hour"
+        loading="lazy"
+      >
+    </section>
+
+    <section class="search-section">
+
+      <div class="hero-brand">
+        <svg class="hb-emblem" viewBox="0 0 100 100" aria-hidden="true" fill="none">
+          <!-- double frame -->
+          <rect x="20" y="26" width="60" height="56" stroke="#B08D57" stroke-width="2.4"/>
+          <rect x="24" y="30" width="52" height="48" stroke="#B08D57" stroke-width="1"/>
+          <!-- compass star straddling the top edge -->
+          <polygon points="50,10 52.7,18.3 61,21 52.7,23.7 50,32 47.3,23.7 39,21 47.3,18.3" fill="#B08D57"/>
+          <!-- corner sparkles -->
+          <g fill="#B08D57">
+            <polygon points="32,35 32.9,37.1 35,38 32.9,38.9 32,41 31.1,38.9 29,38 31.1,37.1"/>
+            <polygon points="68,35 68.9,37.1 71,38 68.9,38.9 68,41 67.1,38.9 65,38 67.1,37.1"/>
+            <polygon points="32,69 32.9,71.1 35,72 32.9,72.9 32,75 31.1,72.9 29,72 31.1,71.1"/>
+            <polygon points="68,69 68.9,71.1 71,72 68.9,72.9 68,75 67.1,72.9 65,72 67.1,71.1"/>
+          </g>
+          <!-- serif W -->
+          <text x="50" y="65" text-anchor="middle" font-family="'Playfair Display', Georgia, serif"
+                font-size="34" font-weight="700" fill="#B08D57">W</text>
+          <!-- flourish -->
+          <path d="M41 71 L48 71 L50 74 L52 71 L59 71" stroke="#B08D57" stroke-width="1.3"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="hero-eyebrow">The Editorial Travel Index</span>
+        <h1 class="hb-wordmark">Wanderwise</h1>
+        <p class="hb-tagline">The world's best hotels — and the flights to reach them.</p>
+      </div>
+
+      <div class="tpwl-wrap home-tpwl">
+        <div class="tpwl-loading" id="tpwl-loading">Loading live prices…</div>
+        <div id="tpwl-search"></div>
+        <div id="tpwl-tickets"></div>
+      </div>
+
+    </section>
+
+    </div>
+
+    <section class="deals-section">
+      <div class="deals-head">
+        <span class="section-label" style="text-align:left;">Live Flight Deals</span>
+        <h2 class="deals-title" data-i18n-html>Real fares,<br>found today.</h2>
+        <p class="deals-sub">Round-trip prices from <span class="js-origin-city">London</span>, pulled live across 100+ airlines. Tap any deal to open today's fares.</p>
+      </div>
+
+      <div class="deals-grid">
+
+        <a class="deal-card" href="https://www.aviasales.com/search/LON0807PAR22071" target="_blank" rel="noopener sponsored">
+          <img class="deal-img" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" alt="Paris" loading="lazy">
+          <div class="deal-body">
+            <div class="deal-meta">
+              <span class="deal-city">Paris</span>
+              <span class="deal-tag">Nonstop · 1h 10m</span>
+            </div>
+            <div class="deal-price"><span class="deal-from">Round trip from</span><span class="deal-amt">$81</span></div>
+          </div>
+        </a>
+
+        <a class="deal-card" href="https://www.aviasales.com/search/LON0312TYO21121" target="_blank" rel="noopener sponsored">
+          <img class="deal-img" src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80" alt="Tokyo" loading="lazy">
+          <div class="deal-body">
+            <div class="deal-meta">
+              <span class="deal-city">Tokyo</span>
+              <span class="deal-tag">1 stop · Air China</span>
+            </div>
+            <div class="deal-price"><span class="deal-from">Round trip from</span><span class="deal-amt">$712</span></div>
+          </div>
+        </a>
+
+        <a class="deal-card" href="https://www.aviasales.com/search/LON0111DPS22111" target="_blank" rel="noopener sponsored">
+          <img class="deal-img" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Bali" loading="lazy">
+          <div class="deal-body">
+            <div class="deal-meta">
+              <span class="deal-city">Bali</span>
+              <span class="deal-tag">1 stop · China Eastern</span>
+            </div>
+            <div class="deal-price"><span class="deal-from">Round trip from</span><span class="deal-amt">$852</span></div>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="deals-strip">
+        <span class="deals-strip-label">Trending one-ways from <span class="js-origin-city">London</span></span>
+        <div class="deal-chips">
+          <a class="deal-chip" style="--air:#F4CC34" href="https://www.aviasales.com/search/LON2906FRA1" target="_blank" rel="noopener sponsored"><span class="chip-city">Frankfurt</span><span class="chip-price">$25</span></a>
+          <a class="deal-chip" style="--air:#F4CC34" href="https://www.aviasales.com/search/LON2206AGP1" target="_blank" rel="noopener sponsored"><span class="chip-city">Málaga</span><span class="chip-price">$29</span></a>
+          <a class="deal-chip" style="--air:#F4CC34" href="https://www.aviasales.com/search/LON0906NAP1" target="_blank" rel="noopener sponsored"><span class="chip-city">Naples</span><span class="chip-price">$32</span></a>
+          <a class="deal-chip" style="--air:#F4CC34" href="https://www.aviasales.com/search/LON1406BUD1" target="_blank" rel="noopener sponsored"><span class="chip-city">Budapest</span><span class="chip-price">$39</span></a>
+          <a class="deal-chip" style="--air:#C52C85" href="https://www.aviasales.com/search/LON1506ROM1" target="_blank" rel="noopener sponsored"><span class="chip-city">Rome</span><span class="chip-price">$40</span></a>
+          <a class="deal-chip" style="--air:#C52C85" href="https://www.aviasales.com/search/LON2308LCA1" target="_blank" rel="noopener sponsored"><span class="chip-city">Larnaca</span><span class="chip-price">$47</span></a>
+        </div>
+      </div>
+
+      <p class="deals-note">Snapshot from a live search on June 4, 2026 · economy · fares change by the minute — tap to see live prices.</p>
+    </section>
+
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Tokyo</span><i>·</i>
+        <span>Bali</span><i>·</i>
+        <span>Dubai</span><i>·</i>
+        <span>Barcelona</span><i>·</i>
+        <span>New York</span><i>·</i>
+        <span>Bangkok</span><i>·</i>
+        <span>Rome</span><i>·</i>
+        <span>Istanbul</span><i>·</i>
+        <span>Paris</span><i>·</i>
+        <span>Lisbon</span><i>·</i>
+        <span>Tokyo</span><i>·</i>
+        <span>Bali</span><i>·</i>
+        <span>Dubai</span><i>·</i>
+        <span>Barcelona</span><i>·</i>
+        <span>New York</span><i>·</i>
+        <span>Bangkok</span><i>·</i>
+        <span>Rome</span><i>·</i>
+        <span>Istanbul</span><i>·</i>
+        <span>Paris</span><i>·</i>
+        <span>Lisbon</span><i>·</i>
+      </div>
+    </div>
+
+    <section class="popdest-section">
+      <div class="popdest-head">
+        <span class="section-label" style="text-align:left;">Popular Right Now</span>
+        <h2 class="popdest-title">Where everyone's flying.</h2>
+        <p class="popdest-sub">The most-searched routes from <span class="js-origin-city">London</span> this week, with live round-trip fares. Tap a destination to see every flight on today's board.</p>
+      </div>
+      <div class="popdest-grid" id="popdest-grid">
+
+        <a class="pd-card" href="https://www.aviasales.com/search/LON0509TYO19091" data-dest="TYO" data-name="Tokyo" target="_blank" rel="noopener sponsored">
+          <img class="pd-img" src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=700&q=80" alt="Tokyo" loading="lazy">
+          <div class="pd-overlay"><span class="pd-city">Tokyo</span><span class="pd-price">from $712</span></div>
+        </a>
+
+        <a class="pd-card" href="https://www.aviasales.com/search/LON0509DPS19091" data-dest="DPS" data-name="Bali" target="_blank" rel="noopener sponsored">
+          <img class="pd-img" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=700&q=80" alt="Bali" loading="lazy">
+          <div class="pd-overlay"><span class="pd-city">Bali</span><span class="pd-price">from $852</span></div>
+        </a>
+
+        <a class="pd-card" href="https://www.aviasales.com/search/LON0509DXB19091" data-dest="DXB" data-name="Dubai" target="_blank" rel="noopener sponsored">
+          <img class="pd-img" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=700&q=80" alt="Dubai" loading="lazy">
+          <div class="pd-overlay"><span class="pd-city">Dubai</span><span class="pd-price">from $406</span></div>
+        </a>
+
+        <a class="pd-card" href="https://www.aviasales.com/search/LON0509NYC19091" data-dest="NYC" data-name="New York" target="_blank" rel="noopener sponsored">
+          <img class="pd-img" src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=700&q=80" alt="New York" loading="lazy">
+          <div class="pd-overlay"><span class="pd-city">New York</span><span class="pd-price">from $505</span></div>
+        </a>
+
+        <a class="pd-card" href="https://www.aviasales.com/search/LON0509BKK19091" data-dest="BKK" data-name="Bangkok" target="_blank" rel="noopener sponsored">
+          <img class="pd-img" src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=700&q=80" alt="Bangkok" loading="lazy">
+          <div class="pd-overlay"><span class="pd-city">Bangkok</span><span class="pd-price">from $527</span></div>
+        </a>
+
+        <a class="pd-card" href="https://www.aviasales.com/search/LON0509BCN19091" data-dest="BCN" data-name="Barcelona" target="_blank" rel="noopener sponsored">
+          <img class="pd-img" src="https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=700&q=80" alt="Barcelona" loading="lazy">
+          <div class="pd-overlay"><span class="pd-city">Barcelona</span><span class="pd-price">from $40</span></div>
+        </a>
+
+        <a class="pd-card" href="https://www.aviasales.com/search/LON0509IST19091" data-dest="IST" data-name="Istanbul" target="_blank" rel="noopener sponsored">
+          <img class="pd-img" src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=700&q=80" alt="Istanbul" loading="lazy">
+          <div class="pd-overlay"><span class="pd-city">Istanbul</span><span class="pd-price">from $91</span></div>
+        </a>
+
+        <a class="pd-card" href="https://www.aviasales.com/search/LON0509ROM19091" data-dest="ROM" data-name="Rome" target="_blank" rel="noopener sponsored">
+          <img class="pd-img" src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=700&q=80" alt="Rome" loading="lazy">
+          <div class="pd-overlay"><span class="pd-city">Rome</span><span class="pd-price">from $42</span></div>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="why-section">
+      <div class="why-grid">
+        <div class="why-item">
+          <span class="why-num">01</span>
+          <h3 class="why-title" data-i18n-html>One search,<br>every airline</h3>
+          <p class="why-text">We compare hundreds of airlines and booking sites in a single search, so the fare you see is the genuine cheapest — not the one a site paid to put in front of you.</p>
+        </div>
+        <div class="why-item">
+          <span class="why-num">02</span>
+          <h3 class="why-title" data-i18n-html>Real prices,<br>no markup</h3>
+          <p class="why-text">The price you see is the price you pay. We don't add fees or inflate fares — you book directly with the airline or agency, at exactly their rate.</p>
+        </div>
+        <div class="why-item">
+          <span class="why-num">03</span>
+          <h3 class="why-title" data-i18n-html>Browse here,<br>book in a tap</h3>
+          <p class="why-text">See every flight and stay right on Wanderwise — times, stops, prices, the lot. No accounts, no thirty-field forms. Find it, tap once, and you're at checkout.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="full-img-section">
+      <img
+        src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=80"
+        alt="Luxury resort pool at golden hour"
+        class="full-img"
+        loading="lazy"
+      >
+      <div class="full-img-caption">Bali, round trip from $852. The window seat is the cheapest upgrade you'll ever buy.</div>
+    </div>
+
+    <section class="destinations">
+      <p class="section-label">In-Depth City Guides</p>
+      <div class="destinations-grid">
+
+        <a href="tokyo.html" class="dest-card">
+          <img
+            src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80"
+            alt="Tokyo skyline at night"
+            class="dest-card-img"
+            loading="lazy"
+          >
+          <div class="dest-card-body">
+            <h2 class="dest-city">Tokyo</h2>
+            <ul class="dest-highlights">
+              <li class="guide-flight" data-dest="TYO">Live flight fares inside</li>
+              <li>6 editor-verified hotels</li>
+              <li>Where to stay, neighbourhood by neighbourhood</li>
+            </ul>
+            <span class="dest-link">Flights &amp; hotels →</span>
+          </div>
+        </a>
+
+        <a href="paris.html" class="dest-card">
+          <img
+            src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80"
+            alt="Paris — the Eiffel Tower at night"
+            class="dest-card-img"
+            loading="lazy"
+          >
+          <div class="dest-card-body">
+            <h2 class="dest-city">Paris</h2>
+            <ul class="dest-highlights">
+              <li class="guide-flight" data-dest="PAR">Live flight fares inside</li>
+              <li>Palace hotels &amp; design stays under $200</li>
+              <li>The city read the way a local does</li>
+            </ul>
+            <span class="dest-link">Flights &amp; hotels →</span>
+          </div>
+        </a>
+
+        <a href="bali.html" class="dest-card">
+          <img
+            src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80"
+            alt="Bali rice terraces at sunrise"
+            class="dest-card-img"
+            loading="lazy"
+          >
+          <div class="dest-card-body">
+            <h2 class="dest-city">Bali</h2>
+            <ul class="dest-highlights">
+              <li class="guide-flight" data-dest="DPS">Live flight fares inside</li>
+              <li>Private pool villas from $185/night</li>
+              <li>Jungle &amp; ocean on one island</li>
+            </ul>
+            <span class="dest-link">Flights &amp; hotels →</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="cta-inner">
+        <span class="cta-eyebrow">Deal Alerts</span>
+        <h2 class="cta-title">Never overpay again.</h2>
+        <p class="cta-sub">The cheapest fares to the cities you love, the moment they drop. One email a week, no spam, unsubscribe anytime.</p>
+        <form class="cta-form" id="news-form" novalidate>
+          <input type="email" id="news-email" class="cta-input" placeholder="you@email.com" aria-label="Email for deal alerts" required>
+          <button type="submit" class="cta-btn">Get deal alerts</button>
+        </form>
+        <p class="cta-status" id="news-status" role="status" aria-live="polite"></p>
+        <div class="cta-stats">
+          <div class="cta-stat"><span class="cta-stat-num">100+</span><span class="cta-stat-lbl">Sites compared</span></div>
+          <div class="cta-stat"><span class="cta-stat-num">1,000s</span><span class="cta-stat-lbl">Of routes</span></div>
+          <div class="cta-stat"><span class="cta-stat-num">Real-time</span><span class="cta-stat-lbl">Prices</span></div>
+          <div class="cta-stat"><span class="cta-stat-num">$0</span><span class="cta-stat-lbl">Booking fees</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <div class="footer-brand">Wanderwise</div>
+        <p class="footer-tag">Flights and hotels, honestly priced. One search, no markup, no noise.</p>
+        <div class="footer-social">
+          <a href="#" class="social-ico" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" class="social-ico" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.31 2.02 1.62 3.42 3.5 3.6v2.43c-1.27 0-2.46-.38-3.5-1.05v6.34A5.36 5.36 0 1 1 11.14 9c.27 0 .54.02.8.06v2.5a2.86 2.86 0 1 0 2.06 2.74V3h2.5Z"/></svg></a>
+          <a href="#" class="social-ico" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 3h3.3l-7.2 8.23L22.8 21h-6.63l-5.2-6.78L4.99 21H1.68l7.7-8.8L1.2 3h6.8l4.7 6.2L18.24 3Zm-1.16 16h1.83L7.01 4.9H5.05L17.08 19Z"/></svg></a>
+          <a href="#" class="social-ico" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a2.6 2.6 0 0 0-1.83-1.84C18.55 6 12 6 12 6s-6.55 0-8.17.36A2.6 2.6 0 0 0 2 8.2 27.2 27.2 0 0 0 1.64 12 27.2 27.2 0 0 0 2 15.8a2.6 2.6 0 0 0 1.83 1.84C5.45 18 12 18 12 18s6.55 0 8.17-.36A2.6 2.6 0 0 0 22 15.8 27.2 27.2 0 0 0 22.36 12 27.2 27.2 0 0 0 22 8.2ZM10 14.6V9.4l4.5 2.6L10 14.6Z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-h">Explore</span>
+        <a href="index.html">All Deals</a>
+        <a href="howwepick.html">How We Pick</a>
+        <a href="about.html">About</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-h">Company</span>
+        <a href="careers.html">Careers</a>
+        <a href="press.html">Press</a>
+        <a href="hoteliers.html">For Hoteliers</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-h">Support</span>
+        <a href="help.html">Help Centre</a>
+        <a href="contact.html">Contact</a>
+        <a href="disclosure.html">Disclosure</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-disclaimer">Wanderwise participates in affiliate advertising programs including Booking.com and Travelpayouts. We earn a commission when you book flights or hotels through our links, at no extra cost to you.</p>
+      <div class="footer-legal">
+        <span>&copy; 2026 Wanderwise</span>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="disclosure.html">Disclosure</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
