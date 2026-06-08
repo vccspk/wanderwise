@@ -1,0 +1,26 @@
+# Never bake these into the image.
+**/node_modules
+
+# Secrets — provided at runtime via env, never copied in.
+**/.env
+!**/.env.example
+
+# Local database + its WAL/SHM sidecars (a fresh volume is used in the container).
+server/data
+**/*.db
+**/*.sqlite*
+**/*.db-wal
+**/*.db-shm
+
+# VCS / tooling / local cruft
+.git
+.gitignore
+.claude
+_shots
+**/*.log
+
+# Docker + docs aren't needed inside the image.
+Dockerfile
+.dockerignore
+docker-compose.yml
+README.md

@@ -1,0 +1,26 @@
+# Local / single-host deployment. Builds the unified image and runs it with a
+# persistent volume for the SQLite database.
+#
+#   cp server/.env.example server/.env   # then set ADMIN_KEY + JWT_SECRET
+#   docker compose up --build
+#   open http://localhost:4000
+services:
+  wanderwise:
+    build: .
+    ports:
+      - "4000:4000"
+    # Secrets + config come from server/.env (ADMIN_KEY, JWT_SECRET, TRAVELPAYOUTS_*).
+    env_file:
+      - server/.env
+    environment:
+      # These override .env so the container always uses its in-image paths.
+      NODE_ENV: production
+      PORT: "4000"
+      DATABASE_PATH: /data/wanderwise.db
+      PUBLIC_DIR: /app/public
+    volumes:
+      - wanderwise-data:/data
+    restart: unless-stopped
+
+volumes:
+  wanderwise-data:

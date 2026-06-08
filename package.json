@@ -1,0 +1,22 @@
+{
+  "name": "wanderwise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wanderwise — the editorial hotel index. Static frontend (public/) served by the Express/SQLite API (server/) as one unified app.",
+  "type": "module",
+  "scripts": {
+    "setup": "npm --prefix server install",
+    "start": "npm --prefix server start",
+    "dev": "npm --prefix server run dev",
+    "seed": "npm --prefix server run seed",
+    "reset": "npm --prefix server run reset",
+    "test": "npm --prefix server test",
+    "build:pages": "node build-pages.mjs",
+    "docker:build": "docker build -t wanderwise .",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

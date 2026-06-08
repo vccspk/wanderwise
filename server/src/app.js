@@ -2,6 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import config from './config.js';
 import db from './db.js';
@@ -22,9 +24,18 @@ export function createApp() {
   // Correct client IPs (rate limiting, IP hashing) when behind proxies.
   app.set('trust proxy', config.trustProxy);
 
-  // Security headers. The API serves JSON only, so the restrictive CSP/CORP
-  // defaults are fine and we don't need helmet's HTML-oriented bits.
-  app.use(helmet());
+  // Security headers. This process serves BOTH the API and the static site,
+  // which pulls in third-party resources (Google Fonts, Unsplash imagery, the
+  // Travelpayouts flight widget). Helmet's default Content-Security-Policy and
+  // Cross-Origin-Embedder-Policy would block those, so we turn them off here.
+  // Everything else helmet sets (HSTS, nosniff, frameguard, etc.) stays on.
+  // TODO: replace `contentSecurityPolicy: false` with a tailored allowlist.
+  app.use(
+    helmet({
+      contentSecurityPolicy: false,
+      crossOriginEmbedderPolicy: false,
+    })
+  );
 
   // Request logging (quiet during tests).
   if (config.env !== 'test') {
@@ -64,8 +75,38 @@ export function createApp() {
   // Protected admin API
   app.use('/api/admin', adminRoutes);
 
-  // 404 for unknown API routes
+  // 404 for unknown API routes (must come before the static/HTML fallback so
+  // a bad /api/* path returns JSON, not the HTML 404 page).
   app.use('/api', (_req, res) => res.status(404).json({ error: 'not found' }));
+
+  // ── Static frontend ───────────────────────────────────────────────
+  // Serve the built site from public/. One process, one origin: the frontend
+  // calls /api on the same host, so there's no CORS in production. PUBLIC_DIR
+  // overrides the location (handy in containers); default is the repo's public/.
+  const __dirname = dirname(fileURLToPath(import.meta.url));
+  const publicDir = process.env.PUBLIC_DIR || join(__dirname, '..', '..', 'public');
+
+  app.use(
+    express.static(publicDir, {
+      extensions: ['html'], // /about → about.html
+      setHeaders(res, filePath) {
+        // HTML should always be revalidated; fingerprinted-ish assets can cache.
+        if (filePath.endsWith('.html')) {
+          res.setHeader('Cache-Control', 'no-cache');
+        } else {
+          res.setHeader('Cache-Control', 'public, max-age=3600');
+        }
+      },
+    })
+  );
+
+  // Anything else that isn't an asset: serve the 404 page (GET) or 404 JSON.
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    res.status(404).sendFile(join(publicDir, '404.html'), (err) => {
+      if (err) res.status(404).type('txt').send('Not found');
+    });
+  });
 
   // Central error handler
   app.use((err, _req, res, _next) => {

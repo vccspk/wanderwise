@@ -1,8 +1,8 @@
 import { spawn } from 'child_process';
 import { readFileSync } from 'fs';
 
-const faviconSvg = readFileSync('./favicon.svg', 'utf8');
-const logoMarkSvg = readFileSync('./logo-mark.svg', 'utf8');
+const faviconSvg = readFileSync('./public/favicon.svg', 'utf8');
+const logoMarkSvg = readFileSync('./public/logo-mark.svg', 'utf8');
 
 function callMCP(method, params) {
   return new Promise((resolve, reject) => {
@@ -36,7 +36,7 @@ async function main() {
       theme_color: '#D35400',
       background_color: '#1A1A1A',
       dark_mode: true,
-      output_dir: './assets/favicon',
+      output_dir: './public/assets/favicon',
     },
   });
   console.log('Favicon result:', JSON.stringify(faviconResult, null, 2));
@@ -49,7 +49,7 @@ async function main() {
       asset_type: 'app_icon',
       app_name: 'Wanderwise',
       platforms: ['all'],
-      output_dir: './assets/icons',
+      output_dir: './public/assets/icons',
     },
   });
   console.log('App icon result:', JSON.stringify(iconResult, null, 2));

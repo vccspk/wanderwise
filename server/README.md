@@ -160,16 +160,23 @@ Create-hotel body example:
 }
 ```
 
-## Connecting the frontend
+## Serving the frontend
 
-The current site hardcodes hotels in HTML. To go dynamic, fetch from the API —
-e.g. on a destination page:
+This server also serves the static site in `../public` (see `app.js`): the API
+and the frontend run as one process on one origin. The frontend's
+`public/config.js` therefore calls the API on the **same origin** by default —
+no CORS, nothing to configure. Set `PUBLIC_DIR` to override where static files
+are served from (the Docker image sets it to `/app/public`).
+
+To go fully dynamic, fetch from the API on a destination page:
 
 ```js
-const res = await fetch(`http://localhost:4000/api/destinations/${slug}`);
+const res = await fetch(`/api/destinations/${slug}`);
 const { hotels } = await res.json();
 // render hotels into .hotels-grid
 ```
 
-And replace each "Check Price on Booking.com" `href` with
-`http://localhost:4000/api/go/${hotel.id}` to capture clicks.
+And point each "Check Price on Booking.com" `href` at `/api/go/${hotel.id}` to
+capture the click before redirecting.
+
+See the repo-root `README.md` for running and deploying the unified app.

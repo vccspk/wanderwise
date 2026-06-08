@@ -10,7 +10,8 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = dirname(fileURLToPath(import.meta.url));
+// The static site lives in public/; pages are generated and footer-synced there.
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), 'public');
 
 // ── Shared building blocks ────────────────────────────────────────
 const SOCIAL = `
