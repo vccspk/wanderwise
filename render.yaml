@@ -1,0 +1,44 @@
+# Render Blueprint — deploys the unified Wanderwise app (Express API + static
+# site in one Docker container) to a free web service.
+#
+# How to use:
+#   1. Push this file to GitHub (already in the repo).
+#   2. Render dashboard → New → Blueprint → connect the `wanderwise` repo.
+#   3. Render reads this file, generates the secrets, builds the Dockerfile,
+#      and gives you an https://<name>.onrender.com URL.
+#
+# Note on the FREE plan: there is no persistent disk, so the SQLite database
+# lives on the container's ephemeral filesystem. Hotel/destination content
+# re-seeds automatically on every boot (see ensure-seed.js), but data captured
+# at runtime (signups, waitlist, analytics) resets when the instance restarts
+# or redeploys. Upgrade to a paid plan + a disk mounted at /data to persist it.
+services:
+  - type: web
+    name: wanderwise
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Render terminates TLS at its proxy; trust one hop so client IPs +
+      # rate limiting work correctly.
+      - key: TRUST_PROXY
+        value: "1"
+      # Ephemeral on free (no disk). Mount a disk at /data on a paid plan.
+      - key: DATABASE_PATH
+        value: /data/wanderwise.db
+      - key: PUBLIC_DIR
+        value: /app/public
+      - key: JWT_EXPIRES_IN
+        value: 30d
+      # Strong secrets, generated and stored by Render — never in the repo.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_KEY
+        generateValue: true
+    # Render injects PORT automatically; the app reads process.env.PORT.
